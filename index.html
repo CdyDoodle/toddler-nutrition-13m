@@ -283,7 +283,7 @@
         <button data-tab="overview" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">一周概览表</button>
         <button data-tab="daily" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">每日详情</button>
         <button data-tab="analytics" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">SVG 数据全景</button>
-        <button data-tab="foods" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">食材百科(48)</button>
+        <button data-tab="foods" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">食材百科(49)</button>
         <button data-tab="guide" class="tab-btn px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer" role="tab">牛奶与安全</button>
       </nav>
     </div>
@@ -341,11 +341,11 @@
                   <span id="milk-kcal-readout" class="text-xs text-[var(--muted-foreground)] font-mono">≈ 298 kcal</span>
                 </div>
               </div>
-              <input id="milk-slider" type="range" min="240" max="660" step="30" value="420" class="w-full styled-range" />
+              <input id="milk-slider" type="range" min="240" max="660" step="30" value="390" class="w-full styled-range" />
               <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
                 <span>240 mL</span>
-                <span class="text-[var(--success)] font-semibold">推荐 350–480 mL</span>
-                <span class="text-[var(--warning)]">上限 600+</span>
+                <span class="text-[var(--success)] font-semibold">配酸奶推荐 360–420 mL</span>
+                <span class="text-[var(--warning)]">上限 540+</span>
               </div>
               <div id="milk-alert" class="hidden text-xs p-2 rounded-lg border tint-warning leading-relaxed"></div>
             </div>
@@ -660,7 +660,7 @@
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold">本周 48 种食材营养百科 & 营养素反查</h2>
+            <h2 class="text-base font-bold">本周 49 种食材营养百科 & 营养素反查</h2>
             <p class="text-xs text-[var(--muted-foreground)]">查看每一种食物具体提供什么营养、在哪些天出现，以及 13 月龄辅食新手的处理手法</p>
           </div>
           <div class="relative w-full sm:w-64">
@@ -709,8 +709,8 @@
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">未均质工艺会让奶油浮在瓶口。每次给宝宝倒奶前轻摇瓶身混合均匀，避免开头全喝高脂奶皮、瓶底只剩稀奶；且巴氏奶保质期短，注意全程冷藏。</p>
             </div>
             <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] space-y-1">
-              <div class="text-xs font-bold text-[var(--error)]">! 关键提醒 3：严控总量 ≤ 480 mL</div>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">高脂奶饱腹感极强，且几乎零铁。超过 500–600 mL 极易压制刚建立的辅食胃口并诱发缺铁性贫血；建议用吸管杯/敞口杯分 2–3 次给予，与高铁午餐错开。</p>
+              <div class="text-xs font-bold text-[var(--error)]">! 关键提醒 3：牛奶 + 希腊酸奶合计控量</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">宝宝每天额外吃 50–60g 全脂希腊酸奶时，鲜牛奶建议控制在 <strong>360–420 mL（12–14 oz）</strong>（总乳制品钙量刚好 700–850 mg），且希腊酸奶和牛奶均安排在早/下午/睡前，与高铁午餐错开 ≥ 1.5 小时。</p>
             </div>
           </div>
         </div>
@@ -978,6 +978,16 @@ const FOOD_DB = {
     prep13m: '做成滑嫩水蒸蛋、加 1 勺牛奶的嫩炒蛋碎，或与香蕉做成软松饼条。',
     allergen: '鸡蛋 (Egg)', safety: '务必完全凝固煮熟（不吃溏心蛋），防止沙门氏菌风险。'
   },
+  egg_yolk: {
+    name: '绵密熟蛋黄泥', en: 'Cooked Pasture-Raised Egg Yolk', cat: 'protein', icon: 'egg',
+    serving: '1个熟蛋黄 (~17g)', kcal: 55, protein: 2.7, fat: 4.5, carbs: 0.6,
+    iron: 0.55, ironType: 'non-heme', calcium: 22, vitD: 37, vitC: 0, fiber: 0, dha: 45, zinc: 0.45, sodium: 8,
+    superpowers: ['优质脂肪', '天然维D', '补铁王牌', '脑黄金DHA'],
+    tags: ['胆碱之王 139mg', '天然维D 37IU', '叶黄素+铁锌'],
+    role: '浓缩大脑营养弹！仅 1 颗熟蛋黄就覆盖 13 月龄全天近 70% 的胆碱需求，并提供天然维D、铁、锌与 DHA，拌入希腊酸奶/燕麦粥/牛油果里丝滑不噎人。',
+    prep13m: '水煮全熟（水开煮 9–10 分钟）剥出蛋黄，千万别干喂！用叉子压碎拌进希腊酸奶、温热燕麦粥、米粉或牛油果泥中调成慕斯状。',
+    allergen: '鸡蛋 (Egg)', safety: '单吃干粉状熟蛋黄极易呛噎，务必拌酸奶、米糊或果泥湿润后再喂！'
+  },
   red_lentils: {
     name: '煮烂红扁豆泥', en: 'Cooked Red Lentil Mash', cat: 'protein', icon: 'bean',
     serving: '50g 熟豆', kcal: 58, protein: 4.5, fat: 0.2, carbs: 10.0,
@@ -1009,14 +1019,14 @@ const FOOD_DB = {
     allergen: '大豆 (Soy)', safety: '确认已排查大豆过敏，切小块防滑溜整吞。'
   },
   whole_yogurt: {
-    name: '无糖全脂原味酸奶', en: 'Plain Whole-Milk Greek Yogurt', cat: 'dairy', icon: 'dairy',
-    serving: '60g', kcal: 58, protein: 5.4, fat: 3.0, carbs: 2.4,
-    iron: 0.04, ironType: 'none', calcium: 75, vitD: 0, vitC: 0, fiber: 0, dha: 0, zinc: 0.32, sodium: 22,
-    superpowers: ['高钙', '优质脂肪'],
-    tags: ['活性益生菌', '高蛋白高钙', '口感绵密好练勺'],
-    role: '益生菌守护肠道菌群平衡，质地浓稠容易挂在勺子上，非常适合 13 月龄宝宝练习自主用勺！',
-    prep13m: '选配料表只有奶和发酵菌的无糖全脂酸奶，拌入提前泡发的奇亚籽和水果泥。',
-    allergen: '乳制品 (Dairy)', safety: '注意查看配料表，确保 0 添加糖、0 蜂蜜/代糖。'
+    name: '无糖全脂希腊酸奶', en: 'Plain Whole-Milk Greek Yogurt (5%)', cat: 'dairy', icon: 'dairy',
+    serving: '60g (约1/4杯)', kcal: 58, protein: 5.6, fat: 3.0, carbs: 2.3,
+    iron: 0.04, ironType: 'none', calcium: 72, vitD: 0, vitC: 0, fiber: 0, dha: 0, zinc: 0.34, sodium: 22,
+    superpowers: ['高钙', '优质脂肪', '高蛋白锌'],
+    tags: ['宝宝最爱载体', '高蛋白益生菌', '挂勺好自喂'],
+    role: '宝宝喜欢希腊酸奶是超大福利！质地厚实挂勺，是最完美的“营养搬运工”——把熟蛋黄、奇亚籽、核桃粉、牛油果、西梅泥拌进去，轻松提升全天铁、脂肪与纤维摄入。',
+    prep13m: '选 4–5% 全脂无糖希腊酸奶（如 Fage Total 5%、Wallaby 全脂或 Alexandre A2 酸奶），安排在早餐或下午加餐，与高铁午餐错开；每天吃 50–60g 时鲜奶可控制在 360–420 mL。',
+    allergen: '乳制品 (Dairy)', safety: '务必看配料表确认 0 添加糖、0 蜂蜜/代糖；与高铁红肉午餐错开至少 1.5 小时。'
   },
   avocado: {
     name: '熟牛油果软条', en: 'Ripe Avocado Strips', cat: 'fat', icon: 'avocado',
@@ -1373,10 +1383,11 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'mon-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '熟牛油果软条',
-        highlight: '大脑脂肪 + 软便纤维', colorVar: 'var(--chart-3)', withMilk: true,
+        id: 'mon-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '牛油果希腊酸奶杯',
+        highlight: '大脑脂肪 + 益生菌酸奶', colorVar: 'var(--chart-3)', withMilk: true,
         items: [
-          { foodId: 'avocado', mult: 1 }
+          { foodId: 'avocado', mult: 1 },
+          { foodId: 'whole_yogurt', mult: 0.85 }
         ]
       },
       {
@@ -1421,11 +1432,12 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'tue-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '熟软梨丁 + 核桃粉',
-        highlight: 'P家族润肠 + 植物ω-3', colorVar: 'var(--chart-3)', withMilk: true,
+        id: 'tue-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '熟梨核桃希腊酸奶碗',
+        highlight: 'P家族润肠 + 希腊酸奶 + ω-3', colorVar: 'var(--chart-3)', withMilk: true,
         items: [
           { foodId: 'pear', mult: 1 },
-          { foodId: 'walnut_powder', mult: 1 }
+          { foodId: 'walnut_powder', mult: 1 },
+          { foodId: 'whole_yogurt', mult: 0.85 }
         ]
       },
       {
@@ -1450,7 +1462,7 @@ const WEEK_PLAN = [
     synergyTip: '💡 <strong>肠道与补铁双赢：</strong> 菠菜先沸水焯 30 秒去除草酸，再与嫩猪肉末、红扁豆同炖，既锁住铁吸收又带来满满顺滑纤维。',
     meals: [
       {
-        id: 'wed-b', slot: '早餐', time: '08:15', title: '全脂酸奶 + 泡发奇亚籽 + 西梅梨泥 + 燕麦',
+        id: 'wed-b', slot: '早餐', time: '08:15', title: '希腊酸奶 + 泡发奇亚籽 + 西梅梨泥 + 燕麦',
         highlight: '益生菌 + 润肠黄金组合', colorVar: 'var(--chart-3)',
         items: [
           { foodId: 'whole_yogurt', mult: 1 },
@@ -1500,10 +1512,11 @@ const WEEK_PLAN = [
     synergyTip: '💡 <strong>铁+维C黄金日：</strong> 早餐高铁米粉 + 猕猴桃（37mg 维C），午餐鸡肝（1.95mg 血红素铁）+ 西兰花（23mg 维C），全天维C达 79mg+！',
     meals: [
       {
-        id: 'thu-b', slot: '早餐', time: '08:15', title: '高铁米粉 + 黑芝麻拉花 + 猕猴桃软丁',
-        highlight: '补铁补钙 + 维C 37mg', colorVar: 'var(--chart-1)',
+        id: 'thu-b', slot: '早餐', time: '08:15', title: '黑芝麻蛋黄高铁米粉 + 猕猴桃软丁',
+        highlight: '熟蛋黄胆碱 + 铁钙 + 维C 37mg', colorVar: 'var(--chart-1)',
         items: [
           { foodId: 'fortified_cereal', mult: 1 },
+          { foodId: 'egg_yolk', mult: 1 },
           { foodId: 'black_sesame', mult: 1 },
           { foodId: 'kiwi', mult: 1 }
         ]
@@ -1519,11 +1532,12 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'thu-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '熟透香蕉条 + 牛油果核桃泥',
-        highlight: '高钾益生元 + 脑脂肪', colorVar: 'var(--chart-4)', withMilk: true,
+        id: 'thu-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '香蕉牛油果希腊酸奶杯 + 核桃粉',
+        highlight: '希腊酸奶 + 脑脂肪 + 钾', colorVar: 'var(--chart-4)', withMilk: true,
         items: [
-          { foodId: 'banana', mult: 1 },
-          { foodId: 'avocado', mult: 0.85 },
+          { foodId: 'banana', mult: 0.8 },
+          { foodId: 'avocado', mult: 0.75 },
+          { foodId: 'whole_yogurt', mult: 0.85 },
           { foodId: 'walnut_powder', mult: 1 }
         ]
       },
@@ -1570,11 +1584,12 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'fri-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '压扁蓝莓 + 少许高铁燕麦糊',
-        highlight: '花青素 + 轻补铁', colorVar: 'var(--chart-5)', withMilk: true,
+        id: 'fri-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '蓝莓燕麦希腊酸奶杯',
+        highlight: '希腊酸奶 + 花青素 + 轻补铁', colorVar: 'var(--chart-5)', withMilk: true,
         items: [
+          { foodId: 'whole_yogurt', mult: 0.85 },
           { foodId: 'blueberries', mult: 1 },
-          { foodId: 'fortified_oats', mult: 0.7 }
+          { foodId: 'fortified_oats', mult: 0.65 }
         ]
       },
       {
@@ -1599,10 +1614,11 @@ const WEEK_PLAN = [
     synergyTip: '💡 <strong>彩虹抗氧+高纤日：</strong> 紫薯（紫）、草莓（红）、玉米（黄）、豌豆（绿）、胡萝卜（橙），5 色植化素配合 12g+ 温和纤维呵护肠道。',
     meals: [
       {
-        id: 'sat-b', slot: '早餐', time: '08:15', title: '紫薯高铁燕麦粥 + 新鲜草莓丁',
-        highlight: '铁4.5mg + 维C + 花青素', colorVar: 'var(--chart-5)',
+        id: 'sat-b', slot: '早餐', time: '08:15', title: '紫薯蛋黄高铁燕麦粥 + 新鲜草莓丁',
+        highlight: '熟蛋黄胆碱 + 铁5mg + 维C', colorVar: 'var(--chart-5)',
         items: [
           { foodId: 'fortified_oats', mult: 1 },
+          { foodId: 'egg_yolk', mult: 1 },
           { foodId: 'purple_sweet_potato', mult: 1 },
           { foodId: 'strawberries', mult: 1 }
         ]
@@ -1618,9 +1634,10 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'sat-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '软熟桃子丁 / 梨丁',
-        highlight: 'P家族补水润肠', colorVar: 'var(--chart-3)', withMilk: true,
+        id: 'sat-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '软桃子希腊酸奶碗',
+        highlight: '希腊酸奶 + P家族润肠', colorVar: 'var(--chart-3)', withMilk: true,
         items: [
+          { foodId: 'whole_yogurt', mult: 0.85 },
           { foodId: 'peach', mult: 1 }
         ]
       },
@@ -1666,11 +1683,13 @@ const WEEK_PLAN = [
         ]
       },
       {
-        id: 'sun-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '牛油果香蕉丝滑泥',
-        highlight: '高能量脑脂肪', colorVar: 'var(--chart-3)', withMilk: true,
+        id: 'sun-s', slot: '午睡加餐 (配奶)', time: '15:30', title: '蛋黄牛油果希腊酸奶慕斯 + 香蕉',
+        highlight: '熟蛋黄拌酸奶(不干噎) + 脑脂肪', colorVar: 'var(--chart-3)', withMilk: true,
         items: [
-          { foodId: 'avocado', mult: 0.85 },
-          { foodId: 'banana', mult: 0.75 }
+          { foodId: 'whole_yogurt', mult: 0.85 },
+          { foodId: 'egg_yolk', mult: 0.5 },
+          { foodId: 'avocado', mult: 0.75 },
+          { foodId: 'banana', mult: 0.7 }
         ]
       },
       {
@@ -1688,7 +1707,7 @@ const WEEK_PLAN = [
 ];
 
 const ALLERGENS_LIST = [
-  { id: 'egg', name: '鸡蛋 (Egg)', days: '周一 / 周二 / 周三 / 周五 / 周日', tip: '彻底煮熟蒸蛋或嫩炒蛋，先从1/4蛋黄+蛋白试起' },
+  { id: 'egg', name: '鸡蛋 / 熟蛋黄 (Egg)', days: '7天全覆盖（5天全蛋 + 周四/六/日蛋黄泥）', tip: '全熟水煮蛋黄务必拌入希腊酸奶、燕麦粥或牛油果泥中防干噎' },
   { id: 'peanut', name: '花生 (Peanut)', days: '周一早餐', tip: '半小勺纯花生酱加温水/燕麦糊彻底稀释' },
   { id: 'treenut', name: '树坚果 (核桃粉等)', days: '周二加餐', tip: '必须磨成极细粉末拌入梨泥/燕麦糊' },
   { id: 'sesame', name: '芝麻 (Sesame)', days: '周四早餐', tip: '纯黑芝麻酱稀释后拌入高铁米粉' },
@@ -1711,7 +1730,7 @@ const SHOPPING_GROUPS = [
       '鲜虾仁 50g（周五）',
       '瘦羊肉末 60g（周日）',
       '低钠无刺沙丁鱼罐头 1盒（周日）',
-      '有机鸡蛋 6枚'
+      '有机放牧鸡蛋 8–10枚（全蛋 + 熟蛋黄拌粥/酸奶）'
     ]
   },
   {
@@ -1739,7 +1758,7 @@ const SHOPPING_GROUPS = [
     group: '🥛 乳品与营养补充剂',
     items: [
       'Alexandre Family Farms A2 草饲全脂奶（2瓶，冷藏摇匀）',
-      '无糖全脂原味酸奶（配料仅奶+菌）',
+      '无糖全脂希腊酸奶 1大桶（如 Fage Total 5% / Wallaby 全脂 / Alexandre A2 酸奶）',
       '嫩豆腐 1盒（石膏/卤水点制更补钙）',
       '婴儿维生素 D3 滴剂（400–600 IU/天，必备！）'
     ]
@@ -1769,7 +1788,7 @@ function safeStorageSet(key, value) {
 const state = {
   activeTab: 'overview',
   selectedDay: 0,
-  milkMl: 420,
+  milkMl: 390,
   milkSku: 'grassfed',
   solidStage: 1.0,
   vitDDrops: 400,
@@ -2745,7 +2764,7 @@ function getFoodAppearanceDays(foodId) {
 
 function renderFoodsTab() {
   const filters = [
-    { id: 'all', label: '全部食材 (48)' },
+    { id: 'all', label: '全部食材 (49)' },
     { id: '补铁王牌', label: '🩸 补铁王牌' },
     { id: '维C助铁', label: '🍊 维C助铁' },
     { id: '脑黄金DHA', label: '🐟 脑黄金 DHA' },
@@ -3032,10 +3051,10 @@ function renderOverviewTab() {
   // Milk banner
   document.getElementById('overview-milk-strip').innerHTML = `
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-      <span class="font-bold">🥛 每日固定奶程（${skuShort} · 总计 ${state.milkMl} mL）:</span>
+      <span class="font-bold">🥛 每日奶制品配比（${skuShort} ${state.milkMl} mL + 每日约50g希腊酸奶）:</span>
       <span>07:15 起床奶 <strong>${milkPerFeed} mL</strong></span>
       <span>·</span>
-      <span>15:30 午睡加餐奶 <strong>${milkPerFeed} mL</strong></span>
+      <span>15:30 希腊酸奶加餐 + 奶 <strong>${milkPerFeed} mL</strong></span>
       <span>·</span>
       <span>19:45 睡前奶 <strong>${milkPerFeed} mL</strong>（喝完刷牙）</span>
     </div>
