@@ -451,6 +451,15 @@
         <!-- Daily Fixed Milk & D3 Rhythm Banner -->
         <div id="overview-milk-strip" class="p-3 rounded-xl border tint-chart-2 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
+        <!-- Mobile-Only Expandable 4-Meal Required Ingredients Bar -->
+        <details id="mobile-ingredients-bar" class="md:hidden rounded-xl border border-[var(--border)] bg-[var(--content)] px-3 py-2.5 text-xs">
+          <summary class="font-bold cursor-pointer flex items-center justify-between list-none">
+            <span>🧺 本周四餐需备材料清单（早 / 午 / 加 / 晚）</span>
+            <span class="text-[var(--primary)] font-semibold">展开/收起 ▾</span>
+          </summary>
+          <div id="ov-mobile-ing-grid" class="space-y-2 mt-2.5 pt-2.5 border-t border-[var(--border)]"></div>
+        </details>
+
         <!-- Mobile-Native 7-Day Vertical Cards View (Default on phones < 768px) -->
         <div id="weekly-overview-mobile-cards" class="space-y-3 md:hidden"></div>
 
@@ -493,6 +502,28 @@
                     <span>晚餐 (18:00)</span>
                   </div>
                   <div class="text-xs font-normal text-[var(--muted-foreground)] mt-0.5">🔁 与午餐同锅备菜 · 复热 2 分钟</div>
+                </th>
+              </tr>
+              <!-- Header Row 2: Required Ingredients per Meal Column -->
+              <tr class="bg-[var(--card)] border-b-2 border-[var(--border)] text-xs align-top">
+                <th class="py-2.5 px-2.5 sm:px-3.5 font-bold sticky left-0 z-10 bg-[var(--card)] border-r border-[var(--border)] text-left">
+                  <div class="flex items-center gap-1 text-[var(--primary)]">
+                    <span>🧺 需备材料</span>
+                  </div>
+                  <div class="text-xs font-normal text-[var(--muted-foreground)] mt-0.5">按本周 7 天汇总</div>
+                  <button id="btn-ov-open-shopping" type="button" class="mt-1.5 px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer no-print">采购单 →</button>
+                </th>
+                <th class="py-2.5 px-3 font-normal border-r border-[var(--border)]">
+                  <div id="ov-head-ing-0" class="flex flex-wrap gap-1"></div>
+                </th>
+                <th class="py-2.5 px-3 font-normal border-r border-[var(--border)]" style="background: color-mix(in srgb, var(--chart-1, #e06d53) 4%, var(--card))">
+                  <div id="ov-head-ing-1" class="flex flex-wrap gap-1"></div>
+                </th>
+                <th class="py-2.5 px-3 font-normal border-r border-[var(--border)]">
+                  <div id="ov-head-ing-2" class="flex flex-wrap gap-1"></div>
+                </th>
+                <th class="py-2.5 px-3 font-normal">
+                  <div id="ov-head-ing-3" class="flex flex-wrap gap-1"></div>
                 </th>
               </tr>
             </thead>
@@ -2961,6 +2992,66 @@ function renderOverviewTab() {
     <div class="font-mono font-semibold">☀️ 维D3滴剂: ${state.vitDDrops} IU · 辅食按 ${stageText}</div>`;
 
   document.getElementById('ov-snack-milk-sub').textContent = `手指食物 + A2奶 ${milkPerFeed} mL`;
+
+  // Aggregate required ingredients per meal column (Breakfast, Lunch, Snack, Dinner extras)
+  const colCounts = [new Map(), new Map(), new Map(), new Map()];
+  WEEK_PLAN.forEach(day => {
+    const lunchSet = new Set(day.meals[1].items.map(it => it.foodId));
+    day.meals.forEach((meal, mIdx) => {
+      meal.items.forEach(it => {
+        if (mIdx === 3 && lunchSet.has(it.foodId)) return; // Dinner reuses lunch pot; list only extra items!
+        colCounts[mIdx].set(it.foodId, (colCounts[mIdx].get(it.foodId) || 0) + 1);
+      });
+    });
+  });
+
+  const renderIngPills = (map, prefixHtml = '') => {
+    const sorted = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+    return prefixHtml + sorted.map(([fid, cnt]) => {
+      const f = FOOD_DB[fid];
+      if (!f) return '';
+      const shortName = f.name.replace(/\(.*?\)|（.*?）/g, '');
+      return `<button type="button" data-food="${fid}" class="ov-food-chip inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] text-xs text-[var(--foreground)] transition cursor-pointer"><span>${shortName}</span>${cnt > 1 ? `<span class="text-[var(--muted-foreground)] font-mono">×${cnt}</span>` : ''}</button>`;
+    }).join('');
+  };
+
+  const headHtmls = [
+    renderIngPills(colCounts[0]),
+    renderIngPills(colCounts[1]),
+    renderIngPills(colCounts[2], `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-xs font-semibold border tint-chart-2">🥛 A2全脂奶 ×7</span>`),
+    renderIngPills(colCounts[3], `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-xs font-semibold border tint-success">🔁 复用午餐3锅备菜</span><span class="inline-flex items-center text-xs text-[var(--muted-foreground)] px-0.5">+额外仅加:</span>`)
+  ];
+
+  headHtmls.forEach((htmlStr, idx) => {
+    const el = document.getElementById(`ov-head-ing-${idx}`);
+    if (el) el.innerHTML = htmlStr;
+  });
+
+  // Also populate mobile collapsible 4-meal ingredient summary
+  const mobIngGrid = document.getElementById('ov-mobile-ing-grid');
+  if (mobIngGrid) {
+    const mHeaders = [
+      { title: '🌅 早餐材料 (90秒免开火)', color: C.c4, html: headHtmls[0] },
+      { title: '☀️ 午餐材料 (3锅备菜+主食)', color: C.c1, html: headHtmls[1] },
+      { title: '🥛 下午加餐材料 (1分钟酸奶+奶)', color: C.c3, html: headHtmls[2] },
+      { title: '🌙 晚餐材料 (复热午餐+极简加料)', color: C.c2, html: headHtmls[3] }
+    ];
+    mobIngGrid.innerHTML = mHeaders.map(mh => `
+      <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+        <div class="font-bold text-xs" style="color:${mh.color}">${mh.title}</div>
+        <div class="flex flex-wrap gap-1">${mh.html}</div>
+      </div>`).join('');
+  }
+
+  const ovShopBtn = document.getElementById('btn-ov-open-shopping');
+  if (ovShopBtn) {
+    ovShopBtn.onclick = () => {
+      renderShoppingModal();
+      const m = document.getElementById('shopping-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+  }
 
   const tbody = document.getElementById('weekly-overview-tbody');
   tbody.innerHTML = WEEK_PLAN.map((day, dIdx) => {
